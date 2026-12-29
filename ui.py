@@ -167,6 +167,33 @@ div[data-baseweb="input"], div[data-baseweb="select"] > div{border-radius:12px !
   .gbody,.picked .gbody{padding:14px 16px 6px;} .gside{padding:6px 0 16px;flex-basis:auto;}
   .hero{padding:24px 22px;} .hero-title{font-size:1.9rem;}
 }
+/* ---------- readability fixes (colour and sharpness only) ---------- */
+:root{--muted:#b4c4da;}
+.foot{color:#93a6c0;}
+.pill{color:#d0dcec;} .pill.genre{color:#a9dcfa;} .pill.shared{color:#7ff0c4;box-shadow:none;}
+.chip{color:#c8d6ea;}
+.stat,.rank{backdrop-filter:none;}   /* blur filters can soften text */
+
+/* Streamlit's own text: stays light even if the browser/app is in light theme */
+.stApp, section[data-testid="stSidebar"] :is(h3,p,label),
+.stApp :is([data-testid="stMarkdownContainer"],[data-testid="stWidgetLabel"]) :is(p,li,strong),
+[data-testid="stCaptionContainer"] p, [data-testid="stSliderTickBar"] *{color:#e6edf5;}
+[data-testid="stCaptionContainer"]{opacity:1;}
+.stTabs [data-baseweb="tab"] p{color:#d0dcec;}
+.stTabs [aria-selected="true"] p{color:#7ccdf8;}
+
+/* buttons, search box, dropdown and tooltip: solid dark background, light text */
+div.stButton > button{background:#142038;color:#e6edf5;}
+div.stButton > button p{color:inherit !important;}
+div.stButton > button[kind="primary"], div.stButton > button[data-testid="stBaseButton-primary"]{color:#04121f;}
+div[data-baseweb="input"], div[data-baseweb="base-input"], div[data-baseweb="select"] > div{background:#111a2b !important;}
+div[data-baseweb="input"] input, div[data-baseweb="select"] :is(div,input){color:#e6edf5 !important;
+  -webkit-text-fill-color:#e6edf5;}
+div[data-baseweb="input"] input::placeholder{color:#9fb1ca;-webkit-text-fill-color:#9fb1ca;}
+div[data-baseweb="select"] svg{fill:#e6edf5;}
+div[data-baseweb="popover"] :is(ul,li,[data-testid="stTooltipContent"]){background:#111a2b !important;
+  color:#e6edf5 !important;}
+div[data-baseweb="popover"] li:is(:hover,[aria-selected="true"]){background:#22385c !important;}
 </style>"""
 
 
