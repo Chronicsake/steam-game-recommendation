@@ -1,6 +1,6 @@
 """Streamlit GUI for the Steam Game Recommendation System.
 
-Upgraded for MMD Mid-II Evaluation:
+Upgraded for MMD :
   - 🎯 Recommender (Cosine Similarity on TF-IDF + Scaled Numeric Features)
   - 📊 Data Analysis (Comprehensive Exploratory Data Analysis & Visualizations)
   - 📈 Statistical Analysis (OLS Regression Analysis, Diagnostics, and Hypothesis Testing)
