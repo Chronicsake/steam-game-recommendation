@@ -174,6 +174,11 @@ class TestRecommender(unittest.TestCase):
         self.assertLessEqual(len(hits), 50)
         self.assertEqual(self.rec.search("")[0], self.popular)
 
+    def test_search_puts_exact_title_first(self):
+        """A title picked by a button must always be selectable in the dropdown."""
+        for title in self.rec.games.sort_values("total_ratings").iloc[-30:]["display_name"]:
+            self.assertEqual(self.rec.search(title)[0], title)
+
     def test_search_no_match_returns_empty_list(self):
         self.assertEqual(self.rec.search("zzzz definitely not a steam game 98765"), [])
 

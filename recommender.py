@@ -49,16 +49,17 @@ class GameRecommender:
     def search(self, query: str, limit: int = 50) -> List[str]:
         """Titles containing `query` (case-insensitive).
 
-        Titles that START with the query come first, then more-reviewed games first,
-        so well-known games appear at the top. An empty query returns the most
-        popular games.
+        An exact title match comes first, then titles that START with the query, then
+        the rest - each group with more-reviewed games first, so well-known games
+        appear at the top. An empty query returns the most popular games.
         """
         q = (query or "").strip().lower()
         contains = self._lower_names.str.contains(q, regex=False)
         starts = self._lower_names.str.startswith(q)
         hits = self.games.loc[contains, ["display_name", "total_ratings"]].copy()
         hits["starts"] = starts[contains]
-        hits = hits.sort_values(["starts", "total_ratings"], ascending=[False, False])
+        hits["exact"] = self._lower_names[contains] == q
+        hits = hits.sort_values(["exact", "starts", "total_ratings"], ascending=[False, False, False])
         return hits["display_name"].head(limit).tolist()
 
     def suggest(self, query: str, n: int = 5) -> List[str]:

@@ -34,3 +34,9 @@ DEFAULT_TOP_N = 5
 # The dataset does not state a currency, so none is shown by default.
 # Set e.g. "£" or "$" here once you have confirmed the currency of your data source.
 CURRENCY_SYMBOL = ""
+
+# Game cover images in the GUI are loaded live from Steam's public image servers
+# using each game's appid (needs an internet connection). If an image is missing
+# (e.g. a delisted game) the card shows a coloured placeholder instead.
+SHOW_COVER_IMAGES = True
+COVER_URL = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{appid}/header.jpg"
